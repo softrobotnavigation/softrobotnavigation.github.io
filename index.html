@@ -84,29 +84,28 @@
         <h2 class="title is-2">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            In endovascular surgery, endovascular interventionists push a 
-            thin tube called a catheter, guided by a thin wire to a treatment 
-            site inside the patient's blood vessels to treat various 
-            conditions such as blood clots, aneurysms, and malformations. 
-            Robotic guidewires can enhance maneuverability but are difficult 
-            to model and control. Autonomous soft robotic guidewire navigation 
-            has the potential to overcome these challenges, increasing the 
-            precision and safety of endovascular navigation. As a first step, 
-            we establish a large-scale, 2D-projected environment for autonomous 
-            navigation. In other surgical domains, end-to-end imitation 
-            learning has shown promising results. Thus, we develop a 
-            transformer-based imitation learning framework with goal 
-            conditioning, relative action outputs, and automatic contrast dye 
-            injections to enable generalizable soft robot navigation in an 
-            aneurysm targeting task. We train the policy on 36 different 
-            modular bifurcated geometries, generating 647 total demonstrations 
-            under simulated fluoroscopy, and evaluate it on three previously 
-            unseen vascular geometries. The policy reaches the aneurysm with a 
-            success rate of 83% on the unseen geometries, outperforming 
-            several baselines. In addition, ablation and baseline studies 
-            evaluate the effectiveness of each design and data collection 
-            choice. Lastly, we extend the policy to achieve 75% success on 
-            an unseen patient-derived geometry.
+            In endovascular surgery, endovascular interventionists push a thin tube called a catheter, guided by a thin wire to a
+            treatment site inside the patient’s blood vessels to treat various
+            conditions such as blood clots, aneurysms, and malformations.
+            Robotic guidewires can enhance maneuverability but are difficult
+            to model and control. Autonomous soft robotic guidewire naviga-
+            tion has the potential to overcome these challenges, increasing the
+            precision and safety of endovascular navigation. As a first step, we
+            establish a large-scale, 2D-projected environment for autonomous
+            navigation. In other surgical domains, end-to-end imitation learn-
+            ing has shown promising results. Thus, we develop a transformer-
+            based imitation learning framework with goal conditioning,
+            relative action outputs, and automatic contrast dye injections to
+            enable generalizable soft robot navigation across varying planar
+            geometries in an aneurysm targeting task. We train the policy
+            on 36 different modular bifurcated geometries, generating 647
+            total demonstrations under simulated fluoroscopy, and evaluate
+            it on three previously unseen vascular geometries. The policy
+            reaches the aneurysm with a success rate of 83% on the unseen
+            geometries, outperforming several baselines. In addition, ablation
+            and baseline studies evaluate the effectiveness of each design and
+            data collection choice. Lastly, we extend the policy to achieve 75%
+            success on an unseen scaled, planar patient-derived geometry.
           </p>
         </div>
       </div>
@@ -228,8 +227,8 @@
       <div class="column is-two-thirds">
         <div class="content has-text-justified">
           <p>
-            We perform a bench-top experiment investigating the feasibility of autonomous navigation of a soft fluidic robot for 
-            intracranial aneurysm treatment. As a critical step towards achieving autonomous navigation, we conduct our study 
+            We perform a proof-of-concept bench-top experiment investigating the feasibility of autonomous navigation of a soft fluidic robot for 
+            endovascular navigation. As a critical step towards achieving autonomous navigation, we conduct our study 
             using a large-scale robot. While progress towards miniaturizing soft robotic tools is being made, larger-scale 
             prototypes are currently more mechanically robust and easier to track in camera images. Thus, they enable us to 
             reliably collect hundreds of demonstrations to validate the autonomous navigation approach, before extending to 
@@ -353,7 +352,7 @@
           </p>
           <img src="resources/imgs/ablation_result.png" alt="Descriptive text about the image" style="display: block; max-width: 100%; height: auto; margin: 0 auto; padding: 0;">
           <p>
-            We also evaluated several baselines as a comparison to our proposed model: a state-of-the-art Diffusion policy <a href="https://arxiv.org/abs/2303.04137">[6]</a>,
+            We also evaluated several baselines as a comparison to our proposed model: a Diffusion policy <a href="https://arxiv.org/abs/2303.04137">[6]</a>,
              a multi-layer perceptron (MLP), a classical centerline-following controller, and two clinicians trained in neurointerventional surgery. 
              The Diffusion and MLP policies use the same inputs (live and goal images passed through Resnet encoders) and outputs (action chunk and contrast
               prediction) as our proposed model. We evaluated all these policies on the novel geometries test set.
@@ -367,13 +366,13 @@
 
 <section class="section">
   <div class="container">
-    <h2 class="title is-2" style="text-align: center;">Neurointerventional Case Study</h2>
+    <h2 class="title is-2" style="text-align: center;">Patient-derived Case Study</h2>
     <div class="columns is-centered has-text-centered">
       <div class="column is-two-thirds">
         <div class="content has-text-justified">
           <p>
             To evaluate whether our framework extends beyond the modular, single-bifurcation geometries,
-            we executed a neurointerventional case study experiment. We projected a patient's CT into a 
+            we executed a patient-derived case study experiment. We projected a patient's CT into a
             two-dimensional maze. We also adjusted the fluoroscopy simulator parameters, to decrease the 
             contrast-to-noise ratio (CNR), add background bones and artifacts, and implemented heartbeat-induced 
             motion. To align visual appearances between the new geometry and our original training set geometries,
